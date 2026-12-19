@@ -1,0 +1,14 @@
+{
+  "name": "inkmotion-studio",
+  "version": "1.0.0",
+  "description": "An offline, indexed-color flipbook with a dependency-free GIF encoder.",
+  "license": "MIT",
+  "main": "src/core.js",
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/gif.test.cjs",
+    "build": "node tools/inline.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "files": ["src/", "index.html", "tools/", "tests/", "README.zh-CN.md", "docs/"]
+}

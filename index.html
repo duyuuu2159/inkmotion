@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inkmotion — 逐帧画室</title>
+  <meta name="description" content="Draw a flipbook and export it as GIF, a PNG sheet or a portable project, entirely offline.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23182d40'/%3E%3Cpath d='M7 29L17 9H25L15 29Z' fill='%23ff642f'/%3E%3Cpath d='M18 29L27 10L35 20Z' fill='%23fff4d8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="src/core.js"></script>
+  <script defer src="src/art.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 50 44" aria-hidden="true">
+        <path fill="#f45e2c" d="M1 38L18 5H29L12 38Z"/>
+        <path fill="#162d3e" d="M17 38L34 5L49 22Z"/>
+      </svg>
+      <span>Inkmotion</span>
+    </div>
+    <div id="titleBox">
+      <input id="title" maxlength="64" size="12" autocomplete="off" spellcheck="false" value="Rising tide">
+      <span id="dirty" hidden></span>
+    </div>
+    <div class="nav">
+      <button id="create" data-i="folder"><span data-t="projects">项目</span></button>
+      <input type="file" id="picker" accept=".json,application/json" hidden>
+      <input type="file" id="bitmap" accept=".png,image/png" hidden>
+      <button id="save" data-i="save"><span data-t="save">保存</span></button>
+      <button id="help" data-i="help"></button>
+      <button id="lang">EN</button>
+      <button id="export" class="accent" data-i="export"><span data-t="export">导出</span></button>
+    </div>
+  </header>
+  <main>
+    <div class="desk">
+      <div class="tools" role="toolbar" aria-label="Tools">
+        <button id="brush" data-i="brush" aria-pressed="true"></button>
+        <button id="eraser" data-i="eraser" aria-pressed="false"></button>
+        <button id="fill" data-i="fill" aria-pressed="false"></button>
+        <button id="pick" data-i="pick" aria-pressed="false"></button>
+        <i class="sep"></i>
+        <button id="undo" data-i="undo"></button>
+        <button id="redo" data-i="redo"></button>
+        <i class="sep"></i>
+        <button id="clear" data-i="clear"></button>
+      </div>
+      <div class="board">
+        <div class="paper" id="paper">
+          <canvas id="draw" width="768" height="480" tabindex="0" role="img" aria-describedby="description">
+            Inkmotion needs a browser with Canvas 2D support.
+          </canvas>
+          <b id="cursor" hidden></b>
+        </div>
+      </div>
+      <span id="description" class="sr"></span>
+      <div class="metric"><span>768 × 480</span><span id="readout"></span></div>
+    </div>
+    <aside>
+      <section id="nib">
+        <h2><span id="activeTool"></span><output id="diameter" for="width"></output></h2>
+        <input id="width" type="range" min="1" max="96" value="14">
+        <div id="sizes" role="group">
+          <button data-size="2"><b></b></button>
+          <button data-size="6"><b></b></button>
+          <button data-size="14"><b></b></button>
+          <button data-size="30"><b></b></button>
+          <button data-size="64"><b></b></button>
+        </div>
+      </section>
+      <section id="ink">
+        <h2><span data-t="palette">色板</span><span id="colorInfo">#182D40</span></h2>
+        <div id="palette"></div>
+        <label id="modify"><span data-i="mix"></span><span data-t="custom">修改此色</span><input type="color" id="custom" value="#182d40"></label>
+      </section>
+      <section id="trace">
+        <h2>
+          <button id="onion" role="switch" aria-checked="false" data-i="onion">
+            <span data-t="onion">洋葱皮</span><i></i>
+          </button>
+        </h2>
+        <div class="trace-controls">
+          <p><span data-t="opacity">不透明度</span><output id="alpha" for="opacity">30%</output></p>
+          <input type="range" id="opacity" min="5" max="80" step="5" value="30">
+          <div id="sides">
+            <button id="before" data-t="before" aria-pressed="true">前一帧</button>
+            <button id="after" data-t="after" aria-pressed="true">后一帧</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+    <section class="timeline" aria-label="Timeline">
+      <div class="transport">
+        <div id="playGroup">
+          <button id="prev" data-i="prev"></button>
+          <button id="play" class="accent" data-i="play"></button>
+          <button id="next" data-i="next"></button>
+          <output id="position" aria-live="off">01 / 12</output>
+        </div>
+        <div id="timeGroup">
+          <label><select id="fps"></select><span>FPS</span></label>
+          <label><span data-t="hold">停留</span><select id="hold"></select></label>
+          <output id="duration"></output>
+        </div>
+        <div id="editGroup">
+          <button id="left" data-i="left"></button>
+          <button id="right" data-i="right"></button>
+          <i class="sep"></i>
+          <button id="insert" data-i="plus"><span data-t="insert">加帧</span></button>
+          <button id="copy" data-i="copy"><span data-t="copy">复制</span></button>
+          <button id="remove" data-i="remove"></button>
+        </div>
+      </div>
+      <div id="strip" role="group"></div>
+    </section>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="dialog" aria-labelledby="heading">
+    <div class="dialogTitle"><h1 id="heading"></h1><button id="close" data-i="close"></button></div>
+    <div id="body"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 以使用逐帧画室。 Please enable JavaScript.</noscript>
+</body>
+</html>
