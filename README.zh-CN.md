@@ -6,6 +6,8 @@
 
 ![逐帧画室与原创锦鲤示例《潮跃》](docs/studio-zh.png)
 
+**指定启动语言。** 让学员打开中文版查看洋葱皮和帧序列，讲师可同时打开英文版对照。切换语言不用清空画布。 在浏览器地址栏给文件名加 `?lang=zh-CN`（例如 `inkmotion.html?lang=zh-CN`）或 `?lang=en`。不带参数时沿用原来的选择方式，打开后仍可切换。
+
 ## 现在就动手
 
 1. 把源码 ZIP 解压，双击 `index.html`。有便携版时只需打开 `inkmotion.html`。建议使用支持 Canvas 2D 与 Pointer Events 的现代浏览器。

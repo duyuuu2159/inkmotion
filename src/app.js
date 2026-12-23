@@ -87,7 +87,11 @@
   const temp=document.createElement("canvas");temp.width=I.W;temp.height=I.H;
   const tempCtx=temp.getContext("2d",{alpha:false});
   const image=tempCtx.createImageData(I.W,I.H);
-  let t=zh,history=new I.History(Sample("koi")),ink=1,tool="brush",onion=false,prior=true,later=true;
+  const linkedLocale = new URLSearchParams(location.search).get("lang")?.toLowerCase();
+  const linkedLanguage = ["zh", "zh-cn", "zh-hans"].includes(linkedLocale) ? "zh"
+    : linkedLocale === "en" ? "en" : null;
+  let t=linkedLanguage==="en"?en:zh;
+  let history=new I.History(Sample("koi")),ink=1,tool="brush",onion=false,prior=true,later=true;
   let rendering=false,playing=false,animation=null,stroke=null,timer,drag=null;
   let thumbCache=new WeakMap(),cachePalette,cacheFrames,keyboardPoint=[I.W/2,I.H/2];
   const doc=()=>history.doc, current=()=>doc().frames[doc().at], width=()=>Number($("width").value);

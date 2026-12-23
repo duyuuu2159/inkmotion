@@ -6,6 +6,8 @@ Draw a small flipbook and take it with you as a looping GIF, a PNG sprite sheet 
 
 ![Inkmotion's drawing board with the Rising tide sample and twelve frames](docs/studio-en.png)
 
+**Language links.** Open `inkmotion.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## In two minutes
 
 1. Download the source, extract the archive and **open `index.html` directly** in a recent browser with Canvas 2D and Pointer Events. If you have the portable build, just open `inkmotion.html`. Click **EN** at the top to switch languages.
