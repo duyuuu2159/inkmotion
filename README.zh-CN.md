@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/inkmotion/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # Inkmotion · 逐帧画室
 
 [English](README.md) · [动图示例](docs/rising-tide.gif) · [手机界面](docs/phone.png) · [格式说明](docs/format.md) · [MIT](LICENSE)

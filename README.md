@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/inkmotion). This repository preserves the original versions and history.
+
 # Inkmotion
 
 [简体中文](README.zh-CN.md) · [Animated sample](docs/rising-tide.gif) · [Mobile screenshot](docs/phone.png) · [File format](docs/format.md) · [MIT](LICENSE)
